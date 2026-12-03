@@ -1,6 +1,6 @@
 # Transferências API
 
-![CI](https://github.com/SEU_USUARIO/transferencias-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/guhz44/transferencias-api/actions/workflows/ci.yml/badge.svg)
 
 > **Autor e desenvolvedor:** Gustavo Azevedo Oliveira.
 >
