@@ -4,7 +4,7 @@
 
 > **Autor e desenvolvedor:** Gustavo Azevedo Oliveira.
 >
-> Projeto individual desenvolvido por Gustavo Azevedo Oliveira.
+> Projeto de desenvolvimento pessoal iniciado durante graduação e finalizado individualmente por Gustavo Azevedo Oliveira.
 
 Microserviço de contas e transferências bancárias, feito para demonstrar boas práticas de engenharia:
 Clean Code, SOLID, testes, resiliência, observabilidade e CI/CD.
@@ -32,7 +32,7 @@ curl -s -X POST localhost:8080/contas -H 'Content-Type: application/json' \
 curl -s -X POST localhost:8080/contas -H 'Content-Type: application/json' \
   -d '{"titular":"Beto","saldoInicial":0}'
 
-# transferir (a mesma Idempotency-Key nunca debita duas vezes)
+# transferir (a mesma Idempotency-Key nao debita duas vezes)
 curl -s -X POST localhost:8080/transferencias \
   -H 'Content-Type: application/json' -H 'Idempotency-Key: abc-123' \
   -d '{"origemId":"<ID_ANA>","destinoId":"<ID_BETO>","valor":40.00}'
