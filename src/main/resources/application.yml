@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: transferencias-api
+  datasource:
+    url: jdbc:h2:mem:bank;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: update   # só para o desafio; em produção usar migrations (Flyway/Liquibase)
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers,retries
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
+
+antifraude:
+  simular-falha: false
+  limite-fallback: 5000.00
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      antifraude:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        register-health-indicator: true
+  retry:
+    instances:
+      antifraude:
+        max-attempts: 3
+        wait-duration: 200ms
+        ignore-exceptions:
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
